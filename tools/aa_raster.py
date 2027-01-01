@@ -119,7 +119,9 @@ def raster_font(spec, px, chars, tracking=0.0, gamma=1.0, tabular=True, kern_min
     pad = px                                   # canvas margin around the glyph (overhang, accents)
     cw, chh = px * 3, asc + desc + 2 * pad
     base = pad + asc                           # baseline row of the canvas
-    feats = ["tnum"] if tabular else None
+    # Windows Pillow can fall back to BASIC without libraqm. The uniform
+    # advance and centring below still apply when OpenType is unavailable.
+    feats = ["tnum"] if tabular and font_hi.layout_engine == ImageFont.Layout.RAQM else None
     glyphs, adv, nat = {}, {}, {}
     for ch in chars:
         f = feats if ch.isdigit() else None

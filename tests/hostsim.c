@@ -11,7 +11,9 @@
  *                 wav_hdr / wav_put, now_ns, busy_now */
 #include <stdio.h>
 #include <unistd.h>
+#ifndef __wasi__
 #include <sys/wait.h>
+#endif
 #include <time.h>
 #include <math.h>
 #include <stdint.h>

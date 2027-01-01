@@ -2012,6 +2012,9 @@ void cr_note_name(uint8_t note, char buf[5])
 {
     const char *n = CR_NOTE_NAMES[note % 12u];
     int o = note / 12 - 1, i = 0;
+#ifdef CR_LIVE_OCTAVES
+    --o; /* Live calls MIDI note 60 C3. Only the note labels change. */
+#endif
     while (*n) buf[i++] = *n++;
     if (o < 0) { buf[i++] = '-'; o = -o; }
     buf[i++] = (char)('0' + o);

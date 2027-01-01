@@ -1,3 +1,13 @@
+# ChoralRoot for Ableton Live
+
+This fork adds a **Windows x64 VST3 instrument** based on ChoralRoot FM-1 0.47.
+Play the original synth engines or route generated MIDI to another Live track
+with your own instrument. See the [VST3 build, installation and playing guide](vst/README.md).
+
+![ChoralRoot playing a C major chord in the VST3 editor](vst/play.png)
+
+The instructions below are for the original hardware. The plug-in runs without a connected FM-1.
+
 # ChoralRoot FM-1
 
 A Telepathic Orchid-style chord instrument as a firmware for the **M-VAVE FM-1**: one hand plays
