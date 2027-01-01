@@ -5,6 +5,12 @@ using namespace juce;
 int main() {
     ScopedJuceInitialiser_GUI gui;
     auto p=std::make_unique<ChoralRoot>();
+    for (int i=0;i<p->getNumPrograms();++i) {
+        if (p->getProgramName(i).trim().isEmpty()) {
+            std::cerr<<"Empty host program name at index "<<i<<std::endl;
+            return 9;
+        }
+    }
     p->setRateAndBufferSizeDetails(48000,256);
     p->prepareToPlay(48000,256);
     std::unique_ptr<AudioProcessorEditor> ui(p->createEditor());

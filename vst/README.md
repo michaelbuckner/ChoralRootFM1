@@ -42,6 +42,13 @@ The first run downloads the pinned compiler, WABT and JUCE archives and Python b
 
 **Probe** loads that bundle through a separate VST3 host. It checks exact notes and offsets, release ownership, latch, modifier keys, silent MIDI-only output, state restore, independent instances, host tempo, transport stop, raw and bass streams and audio from all seven engines. An optional receiver must start with a sounding preset. The test renders in memory. **Preview** renders the editor at three sizes and tests the panel, looper, sound recall and panic. Neither test edits Live's preferences or needs an audio device.
 
+For an independent headless check, install [pluginval](https://github.com/Tracktion/pluginval) and build the [Steinberg SDK validator](https://github.com/steinbergmedia/vst3_public_sdk/tree/master/samples/vst-hosting/validator). With both executables on the path, run the following from the repository root. Check for a zero validator exit code in the output as well as the final pluginval result.
+
+```powershell
+$bundle = (Resolve-Path 'build/native/ChoralRoot_artefacts/Release/VST3/ChoralRoot.vst3').Path
+pluginval.exe --skip-gui-tests --vst3validator (Get-Command validator.exe).Source --strictness-level 10 --random-seed 2791 --sample-rates '44100,48000,88200,96000,192000' --block-sizes '32,64,127,128,256,512,1024,2048' --validate $bundle
+```
+
 ## Implementation and credits
 
 [Upstream ChoralRoot FM-1](https://github.com/Quixotic7/ChoralRootFM1/tree/173ae225efe0ccd14572d59a7b3c9988d6ab9b24) supplies the actual engine, synths, effects, sequencer and panel. The build compiles the single-threaded emulator in `tools/emu/wasm` with WASI SDK 35, then WABT 1.0.42 translates it to C for MSVC. Each processor owns its own emulated memory and flash. No browser, firmware flashing, physical FM-1, plug-in scanning inside the instrument or external runtime service is required. Hardware ports, firmware updates and editor SysEx transfers are outside this VST3 interface.
